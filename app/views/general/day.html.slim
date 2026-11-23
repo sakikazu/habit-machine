@@ -70,7 +70,7 @@
           p.memo-modal__target(v-if="memoTargetDiaryLabel")
             sticky-note-icon.memo-inline-icon(:size="15" aria-hidden="true")
             | 追記先: {{ memoTargetDiaryLabel }}
-          textarea.memo-modal__textarea.first-focus(name="diary[memo]" v-model="memoContent" ref="memoContentField" @input="saveMemoDraft")
+          textarea.memo-modal__textarea.first-focus(name="diary[memo]" rows="3" v-model="memoContent" ref="memoContentField" @input="saveMemoDraft")
           input(type="hidden" name="diary[record_at]" :value="memoTargetRecordAt || '#{@date}'")
           input(type="hidden" name="diary[diary_id]" :value="memoTargetDiaryId")
         footer.memo-modal__footer

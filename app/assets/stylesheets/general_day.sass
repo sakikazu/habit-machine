@@ -98,6 +98,7 @@
     z-index: 20020
     inset: 0
     display: flex
+    overflow-y: auto
     // 画面の高さにかかわらず入力開始位置を上部に保つ
     padding: 80px 20px 20px
     align-items: flex-start
@@ -114,9 +115,8 @@
   .memo-modal__dialog
     position: relative
     width: 100%
-    max-width: 520px
-    max-height: calc(100vh - 40px)
-    overflow-y: auto
+    max-width: 480px
+    overflow: visible
     border-radius: 10px
     background: #fff
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25)
@@ -195,7 +195,7 @@
     z-index: 4
     top: calc(100% + 6px)
     left: 0
-    width: min(300px, calc(100vw - 48px))
+    width: min(260px, calc(100vw - 48px))
     padding: 8px
     border: 1px solid #d1d5db
     border-radius: 9px
@@ -233,7 +233,7 @@
 
   .memo-time-picker__adjust-row
     button
-      min-height: 38px
+      min-height: 46px
       border: 0
       background: transparent
       color: #2563eb
@@ -302,7 +302,7 @@
   .memo-modal__textarea
     display: block
     width: 100%
-    min-height: 105px
+    min-height: 80px
     margin: 0
     padding: 8px 10px
     border: 1px solid #d1d5db
