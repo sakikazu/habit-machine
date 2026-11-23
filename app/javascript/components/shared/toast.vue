@@ -3,9 +3,10 @@
 </comment>
 
 <template lang="pug">
-  .app-toast(v-if="showable" :class="{'app-toast--error': isError}" role="status" aria-live="polite")
+  .app-toast(v-if="showable" :class="{'app-toast--error': isError}" :role="isError ? 'alert' : 'status'" :aria-live="isError ? 'assertive' : 'polite'")
     .app-toast__header
-      strong 通知
+      span.app-toast__icon(aria-hidden="true") {{ isError ? '!' : '✓' }}
+      strong {{ isError ? 'エラー' : '完了' }}
       small たったいま
       button.app-toast__close(type="button" aria-label="閉じる" @click="hide") ×
     .app-toast__body {{ message }}
@@ -71,35 +72,94 @@ export default {
     z-index: 2000
     top: 30px
     right: 30px
-    width: 300px
-    max-width: calc(100vw - 30px)
+    width: 340px
+    max-width: calc(100vw - 32px)
     overflow: hidden
-    border-radius: 6px
-    background-color: #2563eb
-    color: #fff
+    border: 1px solid #d1fae5
+    border-left: 5px solid #22c55e
+    border-radius: 10px
+    background-color: #f0fdf4
+    box-shadow: 0 12px 30px rgba(21, 128, 61, 0.22)
+    color: #1f2937
+    animation: app-toast-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1)
 
     &.app-toast--error
-      background-color: #dc2626
-      color: white
+      border-color: #fee2e2
+      border-left-color: #ef4444
+      background-color: #fef2f2
+      box-shadow: 0 12px 30px rgba(185, 28, 28, 0.22)
+
+      .app-toast__icon
+        background: #fee2e2
+        color: #dc2626
 
   .app-toast__header
     display: flex
-    padding: 8px 12px
+    padding: 12px 12px 4px
     align-items: center
-    gap: 10px
-    background: rgba(255, 255, 255, 0.12)
+    gap: 8px
 
     strong
       flex-grow: 1
+      font-size: 14px
+
+    small
+      color: #6b7280
+      font-size: 11px
+
+  .app-toast__icon
+    display: inline-flex
+    width: 24px
+    height: 24px
+    flex-shrink: 0
+    align-items: center
+    justify-content: center
+    border-radius: 50%
+    background: #dcfce7
+    color: #15803d
+    font-size: 14px
+    font-weight: 700
 
   .app-toast__close
+    display: inline-flex
+    width: 28px
+    height: 28px
+    padding: 0
+    align-items: center
+    justify-content: center
     border: 0
+    border-radius: 50%
     background: transparent
-    color: inherit
+    color: #6b7280
     cursor: pointer
     font-size: 22px
     line-height: 1
 
+    &:hover
+      background: #f3f4f6
+      color: #111827
+
   .app-toast__body
-    padding: 12px
+    padding: 4px 48px 14px 44px
+    color: #374151
+    font-size: 14px
+    line-height: 1.5
+
+  @keyframes app-toast-enter
+    from
+      opacity: 0
+      transform: translateX(24px) scale(0.96)
+    to
+      opacity: 1
+      transform: translateX(0) scale(1)
+
+  @media (max-width: 575px)
+    .app-toast
+      top: 16px
+      right: 16px
+      width: calc(100vw - 32px)
+
+  @media (prefers-reduced-motion: reduce)
+    .app-toast
+      animation: none
 </style>

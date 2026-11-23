@@ -119,10 +119,10 @@
     .sectionDiaries
       .page-header.day-section-header
         h4
-          | 本日の日記&nbsp;
-          .day-diary-list-control(ref="diaryListControl" v-show="diariesWithOpsions.length > 1")
-            button.day-count-button(type="button" :aria-expanded="diaryListOpen.toString()" aria-label="日記リストを表示" @click="diaryListOpen = !diaryListOpen") {{ diariesWithOpsions.length }}
-            .day-diary-popover(v-if="diaryListOpen" v-html="diary_links_list")
+          | 本日の日記
+        .day-diary-list-control(ref="diaryListControl" v-show="diariesWithOpsions.length > 1")
+          button.day-count-button(type="button" :aria-expanded="diaryListOpen.toString()" aria-label="日記リストを表示" @click="diaryListOpen = !diaryListOpen") {{ diariesWithOpsions.length }}
+          .day-diary-popover(v-if="diaryListOpen" v-html="diary_links_list")
       .diaries(ref="diariesBody")
         p(v-if="diariesLoading") 読み込み中...
         template(v-else)
