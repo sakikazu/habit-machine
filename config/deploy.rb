@@ -4,7 +4,7 @@ require 'dotenv/load'
 Dotenv.load
 
 set :application, 'habit-machine'
-set :repo_url, ENV['BITBUCKET_URL']
+set :repo_url, 'https://github.com/sakikazu/habit-machine.git'
 
 # Default branch is :master
 # ask :branch, proc { `git rev-parse --abbrev-ref HEAD`.chomp }

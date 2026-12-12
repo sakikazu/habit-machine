@@ -95,6 +95,8 @@ Capistranoデプロイでは`.env`がlinked fileになっているため、本�
 
 ## 本番デプロイ
 
+CapistranoはGitHubの `sakikazu/habit-machine` の `master` をHTTPSで取得します。
+
 ```bash
 bundle exec cap production deploy
 ```
