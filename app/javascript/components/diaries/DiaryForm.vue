@@ -238,6 +238,7 @@ export default {
       activeTagSuggestionIndex: -1,
       formKey: null,
       unsaved: false,
+      cancelled: false,
       // フォームが複数表示している場合でもtabindexがかぶらないように、フォームごとのベース値を設ける
       tabidxBase: Math.floor(Math.random() * 1000),
       // サブ画像用
@@ -259,12 +260,12 @@ export default {
   watch: {
     'diary.title': function(newVal, oldVal) {
       // APIレスポンスからtitleに値がセットされた時もwatchが検知するため、ユーザーが入力時のみsetItemを行うように、oldValによって初回セット時を除外するようにしている
-      if (oldVal !== undefined) {
+      if (!this.cancelled && oldVal !== undefined) {
         localStorage.setItem(this.lsTitleKey, newVal)
       }
     },
     'diary.content': function(newVal, oldVal) {
-      if (oldVal !== undefined) {
+      if (!this.cancelled && oldVal !== undefined) {
         localStorage.setItem(this.lsContentKey, newVal)
       }
       this.$nextTick(this.resizeContentTextarea)
@@ -275,10 +276,10 @@ export default {
       return !!this.diary?.id
     },
     lsTitleKey () {
-      return this.persisted ? `diary-title-${this.diary.id}` : 'diary-title-new'
+      return `diary-title-${this.diaryId || 'new'}`
     },
     lsContentKey () {
-      return this.persisted ? `diary-content-${this.diary.id}` : 'diary-content-new'
+      return `diary-content-${this.diaryId || 'new'}`
     },
     uploadButtonText () {
       if (!this.uploading) return '画像を追加する'
@@ -428,6 +429,8 @@ export default {
       return inputtedTags.includes(tagname)
     },
     setFromLocalStorage () {
+      if (this.cancelled) return
+
       const lsTitle = localStorage.getItem(this.lsTitleKey)
       const lsContent = localStorage.getItem(this.lsContentKey)
 
@@ -523,6 +526,10 @@ export default {
       if (this.unsaved) {
         if(!confirm(formWarningMessage)) return
       }
+      // フォームを閉じる前に下書きを削除し、遅れて実行されるwatchでの再保存を防ぐ
+      this.cancelled = true
+      localStorage.removeItem(this.lsTitleKey)
+      localStorage.removeItem(this.lsContentKey)
       this.$emit('cancel-edit', this.formKey)
     },
     deleteImage () {
