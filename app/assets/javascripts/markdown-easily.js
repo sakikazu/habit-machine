@@ -105,6 +105,8 @@
     const previousListener = attachedListeners.get(target)
     if (previousListener) target.removeEventListener('keydown', previousListener)
     const listener = (event) => {
+      // IME確定時はisComposingがfalseでも、Chromeがキーコード229を返す場合がある
+      if (event.isComposing || event.keyCode === 229) return
       if (event.key === 'Tab') handleTab(event)
       if (event.key === 'Enter') handleEnter(event)
     }
