@@ -18,7 +18,8 @@
 
 ## スクリーンキャプチャ
 ### 日ごとのページ
-![image](https://github.com/user-attachments/assets/467ae51a-ce8c-456b-9593-f947c110616b)
+<img width="2306" height="1582" alt="image" src="https://github.com/user-attachments/assets/e00247c2-91f4-434a-a392-42bf73ddda08" />
+
 
 ### ノートページ
 <img width="1172" alt="image" src="https://user-images.githubusercontent.com/745130/219923297-419e8bd1-fd56-4c41-9a00-6d59faa08363.png">
