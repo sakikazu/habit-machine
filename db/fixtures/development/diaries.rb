@@ -49,7 +49,9 @@ Diary.seed do |d|
   EOS
 end.tap do |result|
   obj = result.first
-  obj.eyecatch_image.attach(io: File.open("#{Rails.root}/db/fixtures/development/images/2020_kabutomushi.jpg"), filename: 'kabutomushi.jpg')
+  # SeedFuのトランザクションがコミットされるまで画像を読み取れるようにする
+  image = StringIO.new(Rails.root.join('db/fixtures/development/images/summer_shore.png').binread)
+  obj.eyecatch_image.attach(io: image, filename: 'summer_shore.png')
   obj.save!
 end
 
