@@ -8,7 +8,6 @@ base_day = Date.today
 diary = Diary.seed do |d|
   d.user = user
   d.record_at = base_day.ago(2.day)
-  d.pinned = true
   d.title = '夏休みにやること'
   d.content = <<~EOS
     - [ ] プール
@@ -22,7 +21,6 @@ end
 Diary.seed do |d|
   d.user = user
   d.record_at = base_day.ago(1.day)
-  d.pinned = true
   d.title = '夏休み1日目'
   d.content = <<~EOS
     グルタミンを飲んだ
@@ -58,7 +56,6 @@ end
 Diary.seed do |d|
   d.user = user
   d.record_at = base_day
-  d.pinned = true
   d.title = 'Vue.jsの学習'
   d.content = <<~EOS
     - v-forするときは、keyをちゃんとつける！
