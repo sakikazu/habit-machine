@@ -1,16 +1,21 @@
 class ErrorsController < ActionController::Base
+  # リクエスト形式に応じてエラー応答を返す
   def show
     error = request.env["action_dispatch.exception"]
 
     case error
     when ActionController::RoutingError, ActiveRecord::RecordNotFound
-      # TODO: application layoutでは current_userを使っているので、非ログイン状態でもページが表示できるよう、シンプルなレイアウトを指定すべき
-      render template: "errors/404", status: 404, layout: 'application'
+      status = 404
     when StandardError
-      render template: "errors/500", status: 500, layout: 'application'
-      # NOTE: 現状は権限管理はやってないはずなので、やる場合は有効にする
-      # when SomeAuthorizationError
-      # render template: "errors/403", status: 403, layout: 'application'
+      status = 500
+    else
+      return
+    end
+
+    if request.format.html? || request.format == Mime::ALL
+      render template: "errors/#{status}", status: status, layout: 'error'
+    else
+      render plain: "#{status} #{Rack::Utils::HTTP_STATUS_CODES.fetch(status)}", status: status
     end
   end
 end
